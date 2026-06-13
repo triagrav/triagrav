@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNA Pizzeria | Pizzeria Romana · Περαία</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C0392B;
+  --red-dark:#922B21;
+  --red-light:#E74C3C;
+  --cream:#FAF7F2;
+  --warm:#F0E8D8;
+  --charcoal:#1C1C1C;
+  --mid:#3D3D3D;
+  --muted:#7A7A6E;
+  --border:rgba(0,0,0,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;cursor:none}
+
+/* cursor */
+.cur{width:10px;height:10px;background:var(--red);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cur-r{width:36px;height:36px;border:1.5px solid rgba(192,57,43,0.35);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .35s ease}
+
+/* lang toggle */
+.lang-wrap{position:fixed;top:1.5rem;right:2rem;z-index:1000;display:flex;border:1px solid rgba(255,255,255,0.25);overflow:hidden;border-radius:2px}
+.lang-btn{background:none;border:none;color:rgba(255,255,255,0.7);font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.18em;padding:7px 13px;cursor:pointer;transition:all .25s;font-weight:500}
+.lang-btn.on{background:var(--red);color:#fff}
+.lang-btn:hover:not(.on){background:rgba(255,255,255,0.1);color:#fff}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:1.8rem 3.5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.stuck{background:rgba(28,28,28,0.97);backdrop-filter:blur(16px);padding:1.2rem 3.5rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.n-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.04em}
+.n-logo span{color:var(--red-light)}
+.n-links{display:flex;gap:2.5rem;list-style:none}
+.n-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:color .25s}
+.n-links a:hover{color:#fff}
+
+/* hero */
+.hero{min-height:100vh;background:#1C1C1C;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1600&q=80') center/cover no-repeat;opacity:0.22}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(28,28,28,0.6) 0%,rgba(28,28,28,0.85) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;animation:fup 1s ease both}
+@keyframes fup{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.h-since{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--red-light);margin-bottom:2rem;animation:fup 1s .15s both}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(4.5rem,11vw,9.5rem);font-weight:700;color:#fff;line-height:.9;letter-spacing:-.02em;margin-bottom:.4rem;animation:fup 1s .3s both}
+.h-sub{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.2vw,1.4rem);font-style:italic;color:rgba(255,255,255,0.45);margin-bottom:3.5rem;letter-spacing:.08em;animation:fup 1s .45s both}
+.h-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;animation:fup 1s .6s both}
+.btn-r{background:var(--red);color:#fff;text-decoration:none;font-size:10.5px;letter-spacing:.25em;text-transform:uppercase;padding:16px 36px;font-weight:500;transition:all .3s;display:inline-block}
+.btn-r:hover{background:var(--red-dark);transform:translateY(-2px)}
+.btn-o{border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);text-decoration:none;font-size:10.5px;letter-spacing:.25em;text-transform:uppercase;padding:16px 36px;font-weight:500;transition:all .3s;display:inline-block}
+.btn-o:hover{border-color:#fff;color:#fff;transform:translateY(-2px)}
+.h-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.h-scroll span{font-size:9px;letter-spacing:.35em;color:rgba(255,255,255,0.3);text-transform:uppercase}
+.h-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(192,57,43,0.6),transparent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* badges bar */
+.badges{background:var(--red);padding:1.1rem 2rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.badge-item{display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,0.9);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.badge-sep{color:rgba(255,255,255,0.25);font-size:1.2rem}
+
+/* section base */
+section{padding:7rem 3.5rem}
+.s-label{font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem;font-weight:500}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:700;line-height:1.05;margin-bottom:1.2rem;color:var(--charcoal)}
+.s-title em{color:var(--red);font-style:italic}
+
+/* divider */
+.div{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}
+.div-l{height:1px;width:50px;background:var(--red);opacity:.3}
+.div-d{width:5px;height:5px;background:var(--red);transform:rotate(45deg);opacity:.6}
+
+/* about */
+.about-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:6rem;align-items:center}
+.about-img-stack{position:relative;height:480px}
+.a-img1{position:absolute;top:0;left:0;width:75%;height:82%;object-fit:cover;filter:brightness(.95)}
+.a-img2{position:absolute;bottom:0;right:0;width:58%;height:58%;object-fit:cover;border:6px solid var(--cream)}
+.a-badge{position:absolute;bottom:80px;left:-20px;background:var(--red);color:#fff;padding:1.2rem 1.5rem;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;line-height:1.6}
+.about-p{font-size:15px;line-height:1.95;color:var(--mid);margin-bottom:1.4rem;font-weight:300}
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.a-fact{border-left:2px solid var(--red);padding-left:1.2rem}
+.a-fact-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--charcoal);line-height:1}
+.a-fact-l{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:.2rem;text-transform:uppercase}
+
+/* photo strip */
+.photo-strip{display:grid;grid-template-columns:repeat(5,1fr);height:320px;overflow:hidden}
+.ps-img{overflow:hidden;position:relative}
+.ps-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:brightness(.88)}
+.ps-img:hover img{transform:scale(1.08);filter:brightness(1)}
+.ps-overlay{position:absolute;inset:0;background:rgba(192,57,43,0);transition:background .4s}
+.ps-img:hover .ps-overlay{background:rgba(192,57,43,0.15)}
+
+/* menu */
+.menu-sec{background:var(--charcoal);color:#fff;padding:7rem 3.5rem}
+.menu-inner{max-width:1200px;margin:0 auto}
+.menu-hd{text-align:center;margin-bottom:4rem}
+.menu-hd .s-label{color:rgba(192,57,43,0.8)}
+.menu-hd .s-title{color:#fff}
+.menu-tabs{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.m-tab{background:none;border:none;color:rgba(255,255,255,0.45);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:1rem 1.8rem;cursor:pointer;transition:all .25s;position:relative;font-weight:500}
+.m-tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+.m-tab.on{color:#fff}.m-tab.on::after{transform:scaleX(1)}
+.m-tab:hover:not(.on){color:rgba(255,255,255,0.75)}
+.menu-panel{display:none}.menu-panel.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1px;background:rgba(255,255,255,0.06)}
+.menu-item{background:var(--charcoal);padding:1.5rem 2rem;transition:background .25s;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.menu-item:hover{background:#252525}
+.mi-info{flex:1}
+.mi-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:500;color:#fff;margin-bottom:.35rem}
+.mi-desc{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.7;font-style:italic}
+.mi-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--red-light);white-space:nowrap;margin-left:auto}
+.mi-hot{display:inline-block;background:var(--red);color:#fff;font-size:9px;letter-spacing:.12em;padding:2px 7px;margin-left:.5rem;vertical-align:middle;text-transform:uppercase;border-radius:2px}
+.menu-note{text-align:center;margin-top:2rem;font-size:12px;color:rgba(255,255,255,0.25);font-style:italic}
+
+/* reviews */
+.rev-sec{background:#fff;padding:7rem 0}
+.rev-inner{max-width:1200px;margin:0 auto;padding:0 3.5rem}
+.rev-hd{text-align:center;margin-bottom:4rem}
+.rev-score{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-bottom:.8rem}
+.rev-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;color:var(--charcoal);line-height:1}
+.rev-stars{color:var(--red);font-size:1.1rem;letter-spacing:3px}
+.rev-count{font-size:12px;color:var(--muted);letter-spacing:.1em;text-align:center;margin-bottom:3rem}
+.marquee-wrap{overflow:hidden;position:relative}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.marquee-wrap::before{left:0;background:linear-gradient(to right,#fff,transparent)}
+.marquee-wrap::after{right:0;background:linear-gradient(to left,#fff,transparent)}
+.m-track{display:flex;gap:1.5rem;animation:slide 45s linear infinite;width:max-content}
+.m-track:hover{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.r-card{width:320px;flex-shrink:0;border:1px solid var(--border);padding:2rem;background:#fff;transition:all .3s}
+.r-card:hover{border-color:rgba(192,57,43,0.25);box-shadow:0 8px 32px rgba(0,0,0,0.06)}
+.r-stars{color:var(--red);font-size:11px;letter-spacing:3px;margin-bottom:.9rem}
+.r-text{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;line-height:1.75;color:var(--mid);margin-bottom:1.2rem}
+.r-author{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:500}
+.r-time{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* info */
+.info-sec{background:var(--warm);padding:7rem 3.5rem;border-top:1px solid var(--border)}
+.info-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5rem;align-items:start}
+.info-block-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1.8rem;color:var(--charcoal)}
+.i-row{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:13.5px}
+.i-row:last-child{border-bottom:none}
+.i-day{color:var(--muted)}
+.i-time{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--charcoal);font-weight:500}
+.i-closed{color:var(--red);font-size:11px;font-weight:500;letter-spacing:.08em}
+.loc-row{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1.3rem;font-size:13.5px;color:var(--mid);line-height:1.7}
+.loc-icon{color:var(--red);font-size:1.1rem;margin-top:1px;flex-shrink:0}
+.cta-phone{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--charcoal);margin-top:.5rem;transition:color .25s}
+.cta-phone:hover{color:var(--red)}
+.cta-phone .ph-label{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:.2rem}
+.order-btns{display:flex;flex-direction:column;gap:.8rem;margin-top:1rem}
+.o-btn{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;border:1px solid var(--border);background:#fff;text-decoration:none;color:var(--charcoal);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:all .3s}
+.o-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.o-btn span{color:var(--muted);transition:color .3s}
+.o-btn:hover span{color:rgba(255,255,255,0.7)}
+
+/* footer */
+footer{background:var(--charcoal);padding:3.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;border-top:2px solid var(--red)}
+.f-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff}.f-logo span{color:var(--red-light);font-style:italic}
+.f-links{display:flex;gap:2rem}
+.f-links a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:11px;letter-spacing:.15em;text-transform:uppercase;transition:color .25s}
+.f-links a:hover{color:#fff}
+.f-copy{font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:.1em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* lang */
+[data-l][data-lang="en"]{display:none}
+body.en [data-l][data-lang="gr"]{display:none}
+body.en [data-l][data-lang="en"]{display:block}
+span[data-l][data-lang="en"]{display:none}
+body.en span[data-l][data-lang="gr"]{display:none}
+body.en span[data-l][data-lang="en"]{display:inline}
+li[data-l][data-lang="en"]{display:none}
+body.en li[data-l][data-lang="gr"]{display:none}
+body.en li[data-l][data-lang="en"]{display:flex}
+
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem}.nav.stuck{padding:1rem 1.5rem}
+  .n-links{display:none}
+  section{padding:5rem 1.5rem}
+  .menu-sec,.rev-sec,.info-sec{padding:5rem 1.5rem}
+  .about-wrap{grid-template-columns:1fr;gap:3rem}
+  .about-img-stack{height:300px}
+  .a-badge{left:0}
+  .info-wrap{grid-template-columns:1fr;gap:3rem}
+  .photo-strip{grid-template-columns:repeat(2,1fr);height:auto}
+  .ps-img:last-child{display:none}
+  footer{flex-direction:column;align-items:flex-start}
+  .lang-wrap{top:1.2rem;right:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="c"></div>
+<div class="cur-r" id="cr"></div>
+
+<div class="lang-wrap">
+  <button class="lang-btn on" onclick="setL('gr')" id="bGr">ΕΛ</button>
+  <button class="lang-btn" onclick="setL('en')" id="bEn">EN</button>
+</div>
+
+<nav id="nav">
+  <a href="#" class="n-logo">UNA <span>Pizzeria</span></a>
+  <ul class="n-links">
+    <li><a href="#about"><span data-l data-lang="gr">Ιστορία</span><span data-l data-lang="en">Story</span></a></li>
+    <li><a href="#menu"><span data-l data-lang="gr">Μενού</span><span data-l data-lang="en">Menu</span></a></li>
+    <li><a href="#reviews"><span data-l data-lang="gr">Κριτικές</span><span data-l data-lang="en">Reviews</span></a></li>
+    <li><a href="#info"><span data-l data-lang="gr">Επικοινωνία</span><span data-l data-lang="en">Contact</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="h-since">Pizzeria Romana · Est. 2021 · Περαία, Θεσσαλονίκη</p>
+    <h1 class="h-title">UNA</h1>
+    <p class="h-sub">
+      <span data-l data-lang="gr">Αυθεντική Ιταλική Πίτσα στον Θερμαϊκό</span>
+      <span data-l data-lang="en">Authentic Italian Pizza on the Thermaic Gulf</span>
+    </p>
+    <div class="h-btns">
+      <a href="#menu" class="btn-r"><span data-l data-lang="gr">Δες το Μενού</span><span data-l data-lang="en">See the Menu</span></a>
+      <a href="https://www.efood.gr" target="_blank" class="btn-o"><span data-l data-lang="gr">Παράγγειλε Online</span><span data-l data-lang="en">Order Online</span></a>
+    </div>
+  </div>
+  <div class="h-scroll"><div class="h-line"></div><span>scroll</span></div>
+</section>
+
+<!-- BADGES -->
+<div class="badges">
+  <div class="badge-item">🍕 <span data-l data-lang="gr">Αυθεντική Ιταλική Ζύμη</span><span data-l data-lang="en">Authentic Italian Dough</span></div>
+  <div class="badge-sep">·</div>
+  <div class="badge-item">⭐ 4.7 · 923 <span data-l data-lang="gr">Κριτικές Google</span><span data-l data-lang="en">Google Reviews</span></div>
+  <div class="badge-sep">·</div>
+  <div class="badge-item">🛵 <span data-l data-lang="gr">Delivery & Take Away</span><span data-l data-lang="en">Delivery & Take Away</span></div>
+  <div class="badge-sep">·</div>
+  <div class="badge-item">🍷 <span data-l data-lang="gr">Κρασιά Γεροβασιλείου</span><span data-l data-lang="en">Gerovasiliou Wines</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding:7rem 3.5rem;background:var(--cream)">
+  <div class="about-wrap">
+    <div class="about-img-stack rv">
+      <img class="a-img1" src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800&q=80" alt="UNA Pizzeria interior" />
+      <img class="a-img2" src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=80" alt="Pizza at UNA" />
+      <div class="a-badge">
+        <span data-l data-lang="gr">#1 Πιτσαρία<br>στην Περαία</span>
+        <span data-l data-lang="en">#1 Pizzeria<br>in Peraia</span>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.2s">
+      <p class="s-label"><span data-l data-lang="gr">Η Ιστορία μας</span><span data-l data-lang="en">Our Story</span></p>
+      <h2 class="s-title"><span data-l data-lang="gr">Ιταλική <em>φιλοσοφία</em>,<br>ελληνική <em>καρδιά</em></span><span data-l data-lang="en">Italian <em>philosophy</em>,<br>Greek <em>heart</em></span></h2>
+      <div class="div"><div class="div-l"></div><div class="div-d"></div></div>
+      <p class="about-p" data-l data-lang="gr">Το Σεπτέμβριο του 2021, η UNA Pizzeria άνοιξε τις πόρτες της στη νέα παραλιακή ζώνη της Περαίας. Η φιλοσοφία μας είναι απλή: αυθεντική ιταλική πίτσα Ρωμαϊκής και Ναπολιτάνικης παράδοσης, με τα καλύτερα υλικά.</p>
+      <p class="about-p" data-l data-lang="en">In September 2021, UNA Pizzeria opened its doors in the newly built seafront area of Peraia. Our philosophy is simple: authentic Italian pizza of Roman and Neapolitan tradition, with the finest ingredients.</p>
+      <p class="about-p" data-l data-lang="gr">Η ζύμη μας παρασκευάζεται με σάλτσα San Marzano DOP, μοτσαρέλα υψηλής ποιότητας και τοπικά ελληνικά προϊόντα — φέτα Γρεβενών, γραβιέρα, κρέμα μαύρης τρούφας. Κάθε πίτσα είναι μια πράξη αγάπης.</p>
+      <p class="about-p" data-l data-lang="en">Our dough is made with San Marzano DOP sauce, high-quality mozzarella and local Greek products — Grevena feta, graviera, black truffle cream. Every pizza is an act of love.</p>
+      <div class="about-facts">
+        <div class="a-fact"><div class="a-fact-n">4.7</div><div class="a-fact-l"><span data-l data-lang="gr">Βαθμολογία Google</span><span data-l data-lang="en">Google Rating</span></div></div>
+        <div class="a-fact"><div class="a-fact-n">923+</div><div class="a-fact-l"><span data-l data-lang="gr">Κριτικές</span><span data-l data-lang="en">Reviews</span></div></div>
+        <div class="a-fact"><div class="a-fact-n">2021</div><div class="a-fact-l"><span data-l data-lang="gr">Έτος ίδρυσης</span><span data-l data-lang="en">Founded</span></div></div>
+        <div class="a-fact"><div class="a-fact-n">∞</div><div class="a-fact-l"><span data-l data-lang="gr">Γεύσεις τρούφας</span><span data-l data-lang="en">Truffle moments</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="ps-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Pizza"/><div class="ps-overlay"></div></div>
+  <div class="ps-img"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Restaurant"/><div class="ps-overlay"></div></div>
+  <div class="ps-img"><img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=400&q=80" alt="Pasta"/><div class="ps-overlay"></div></div>
+  <div class="ps-img"><img src="https://images.unsplash.com/photo-1528137871618-79d2761e3fd5?w=400&q=80" alt="Ingredients"/><div class="ps-overlay"></div></div>
+  <div class="ps-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Pizza slice"/><div class="ps-overlay"></div></div>
+</div>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-inner">
+    <div class="menu-hd rv">
+      <p class="s-label"><span data-l data-lang="gr">Γεύσεις που μιλούν ιταλικά</span><span data-l data-lang="en">Flavours that speak Italian</span></p>
+      <h2 class="s-title" style="color:#fff"><span data-l data-lang="gr">Το <em>Μενού</em> μας</span><span data-l data-lang="en">Our <em>Menu</em></span></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="m-tab on" onclick="tab(this,'pizza')">Pizza</button>
+      <button class="m-tab" onclick="tab(this,'pasta')">Pasta</button>
+      <button class="m-tab" onclick="tab(this,'calzone')">Calzone & Peinirli</button>
+      <button class="m-tab" onclick="tab(this,'starters')"><span data-l data-lang="gr">Ορεκτικά & Σαλάτες</span><span data-l data-lang="en">Starters & Salads</span></button>
+      <button class="m-tab" onclick="tab(this,'burgers')">Burgers & More</button>
+      <button class="m-tab" onclick="tab(this,'desserts')"><span data-l data-lang="gr">Γλυκά</span><span data-l data-lang="en">Desserts</span></button>
+      <button class="m-tab" onclick="tab(this,'drinks')"><span data-l data-lang="gr">Ποτά</span><span data-l data-lang="en">Drinks</span></button>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="menu-panel on" id="panel-pizza">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Marinara</div><div class="mi-desc">San Marzano tomato sauce, garlic, oregano, E.V.O.O</div></div><div class="mi-price">7.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Margherita</div><div class="mi-desc">Tomato sauce, mozzarella, pecorino romano, basil, E.V.O.O</div></div><div class="mi-price">10.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Capricciosa</div><div class="mi-desc">Tomato sauce, mozzarella, prosciutto cotto, mushrooms, olives, garlic oil</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Tartufo ✦</div><div class="mi-desc">Tomato sauce, mozzarella, mushrooms, black truffle cream, white truffle oil, cream cheese</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Formaggio</div><div class="mi-desc">Parmesan cream, gorgonzola, Grevena feta, ricotta, mozzarella — optional forest honey or seasonal fruit</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Greca</div><div class="mi-desc">Parmesan cream, Grevena feta, peppers, cherry tomatoes, olives, onion, oregano, mozzarella</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Tomatino</div><div class="mi-desc">Tomato sauce, mozzarella, basil oil, prosciutto cotto, cherry tomatoes, ricotta</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Pepperoni <span class="mi-hot">Hot</span></div><div class="mi-desc">Tomato sauce, mozzarella, pepperoni salami, basil — optional truffle cream & honey +2.00€</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Nduja Diavola <span class="mi-hot">🔥 Extreme</span></div><div class="mi-desc">Tomato sauce, mozzarella, Nduja from Calabria, spianata picante, fresh ricotta, olives, basil</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Rustica</div><div class="mi-desc">Tomato sauce, mozzarella, feta, chorizo sausage, olives, arugula</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Bianca</div><div class="mi-desc">Parmesan cream, mozzarella, pancetta affumicata, mushrooms, garlic olive oil</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Una Speciale</div><div class="mi-desc">Tomato sauce, mozzarella, prosciutto cotto, pancetta affumicata, mushrooms, peppers</div></div><div class="mi-price">13.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Moderna ✦</div><div class="mi-desc">Tomato sauce, mozzarella, prosciutto di Parma, grana padano, black truffle cream, arugula</div></div><div class="mi-price">13.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Pollo</div><div class="mi-desc">Parmesan cream, mozzarella, oven-baked marinated chicken, hoisin sauce, onion, peppers</div></div><div class="mi-price">13.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Pizza di Tonno</div><div class="mi-desc">Tomato sauce, mozzarella, smoked tuna, olives, onion, oregano</div></div><div class="mi-price">13.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Vegetariana</div><div class="mi-desc">Tomato sauce, mozzarella, green pepper, mushrooms, cherry tomatoes, onion, garlic oil, oregano</div></div><div class="mi-price">13.00€</div></div>
+    </div>
+
+    <!-- PASTA -->
+    <div class="menu-panel" id="panel-pasta">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Carbonara ✦</div><div class="mi-desc">Guanciale, egg yolk, pecorino romano, black pepper — the proper way</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Puttanesca</div><div class="mi-desc">Anchovies, capers, olives, garlic, san marzano tomato</div></div><div class="mi-price">11.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Greconara</div><div class="mi-desc">Smoked pancetta, mushrooms, cream, parmesan</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Amatriciana <span class="mi-hot">Hot</span></div><div class="mi-desc">Tomato sauce, guanciale, pecorino romano, peperoncino</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Alla Vodka</div><div class="mi-desc">Pancetta affumicata or smoked salmon, parmesan cream, tomato sauce, vodka</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Pesto Mediterraneo</div><div class="mi-desc">Roasted chicken, olives, cherry tomatoes, garlic, basil pesto, parmesan cream</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Truffle & Parmesan Cream ✦</div><div class="mi-desc">White parmesan and truffle sauce</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Quatro Formaggio</div><div class="mi-desc">Parmesan cream, feta, graviera, gorgonzola, pecorino romano</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Gnocchi al Forno</div><div class="mi-desc">Oven baked with white parmesan and mushroom cream</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Bolognese</div><div class="mi-desc">Slow-cooked minced beef, pecorino, basil</div></div><div class="mi-price">13.00€</div></div>
+      <div class="menu-note" style="grid-column:1/-1">
+        <span data-l data-lang="gr">Rigatoni · Penne · Spaghetti — επιλογή ζυμαρικού. Τελείωμα στον φούρνο με μοτσαρέλα & grana padano +2.00€</span>
+        <span data-l data-lang="en">Choose: Rigatoni · Penne · Spaghetti. Oven finish with mozzarella & grana padano +2.00€</span>
+      </div>
+    </div>
+
+    <!-- CALZONE -->
+    <div class="menu-panel" id="panel-calzone">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Calzone Classico</div><div class="mi-desc">Fresh ricotta, prosciutto cotto, mozzarella, Italian tomato sauce, grana padano, basil</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Calzone Quatro Formaggio</div><div class="mi-desc">Italian tomato sauce, mozzarella, gorgonzola, graviera, feta</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Peinirli I</div><div class="mi-desc">Sheep cheese & sheep butter</div></div><div class="mi-price">10.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Peinirli II</div><div class="mi-desc">Goat cheese & Greek honey</div></div><div class="mi-price">11.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Peinirli III</div><div class="mi-desc">Slow-cooked beef mince & yoghurt</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Peinirli IV</div><div class="mi-desc">Soutzouki spicy salami, graviera, tomato, egg</div></div><div class="mi-price">12.00€</div></div>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-panel" id="panel-starters">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Jason's Bread ✦</div><div class="mi-desc">Freshly baked rolls from our dough, garlic & herb oil, grana padano, yoghurt sauce</div></div><div class="mi-price">7.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Onion Rings</div><div class="mi-desc">Onion rings with smokey cocktail sauce</div></div><div class="mi-price">6.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Patate Fritte</div><div class="mi-desc">French fries with truffle sauce or cocktail sauce</div></div><div class="mi-price">6.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Loaded Una Fries</div><div class="mi-desc">French fries with cheddar and caramelised bacon cubes</div></div><div class="mi-price">8.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Stromboli</div><div class="mi-desc">Garlic bread stuffed with mozzarella, grana padano and cheese cream</div></div><div class="mi-price">10.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Focaccia Fresca</div><div class="mi-desc">Focaccia, prosciutto crudo, burrata, grana padano, cherry tomatoes, arugula, basil oil</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Burratina</div><div class="mi-desc">Burrata, leafy greens, speck, seasonal fruit, citrus vinaigrette</div></div><div class="mi-price">14.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Salad Una</div><div class="mi-desc">Iceberg, marinated chicken, crouton, parmesan, Una white dressing</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Salad Mista</div><div class="mi-desc">Leafy greens, cherry tomatoes, sautéed pancetta affumicata, grana padano, crouton, egg, balsamic</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Salad Mista Greca</div><div class="mi-desc">Leafy greens, cherry tomatoes, Grevena feta, olives, pepper, onion, balsamic dressing</div></div><div class="mi-price">12.00€</div></div>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-panel" id="panel-burgers">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Beef Burger</div><div class="mi-desc">Truffle mayo or burger sauce or BBQ, cheddar, pancetta affumicata, pickled cucumber, onions. Served with fries</div></div><div class="mi-price">10.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Chicken Burger</div><div class="mi-desc">Breaded chicken, mayo sauce, iceberg, parmesan, mango chutney. Served with fries</div></div><div class="mi-price">9.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Chorizo Burger</div><div class="mi-desc">Spicy chorizo sausage, roasted brie, sweet peppers chutney. Served with fries</div></div><div class="mi-price">9.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Chicken Wrap</div><div class="mi-desc">Tortilla, crispy chicken, iceberg, bell pepper, parmesan, Una white dressing. Served with fries</div></div><div class="mi-price">9.00€</div></div>
+      <div class="menu-note" style="grid-column:1/-1"><span data-l data-lang="gr">Επιλογή ψωμιού: ζύμη πίτσας ή brioche</span><span data-l data-lang="en">Choose bun: pizza dough or brioche</span></div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-panel" id="panel-desserts">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Dolce ✦</div><div class="mi-desc">Calzone stuffed with hazelnut praline & butter caramel</div></div><div class="mi-price">12.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Bombolone Cream</div><div class="mi-desc">Donut from our dough, vanilla cream, blueberry jam</div></div><div class="mi-price">8.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Bombolone Cioccolato</div><div class="mi-desc">Donut from our dough, hazelnut praline, white chocolate</div></div><div class="mi-price">8.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Affogato</div><div class="mi-desc">Espresso with vanilla ice cream & caramel syrup</div></div><div class="mi-price">4.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Ice Cream</div><div class="mi-desc">Sheep-milk ice cream from Chumkosli farm</div></div><div class="mi-price">4.50€</div></div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-panel" id="panel-drinks">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Coca-Cola / Zero</div></div><div class="mi-price">3.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">EPSA (Orange / Lemon / Soda)</div></div><div class="mi-price">3.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">S. Pellegrino</div><div class="mi-desc">Natural sparkling water 500ml / 1L</div></div><div class="mi-price">3.50 / 5.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Fruit Juices</div></div><div class="mi-price">3.50€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Nymfi Draft Beer</div><div class="mi-desc">250ml / 500ml</div></div><div class="mi-price">3.50 / 5.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Warsteiner Gold / 0% / Red</div><div class="mi-desc">500ml</div></div><div class="mi-price">5.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Birra Peroni</div><div class="mi-desc">330ml</div></div><div class="mi-price">5.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Áli Microbrewery</div><div class="mi-desc">IPA / Stout / Red / Weiss — Thessaloniki</div></div><div class="mi-price">6.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">House Wine</div><div class="mi-desc">White / Rosé / Red — dry or semisweet, glass</div></div><div class="mi-price">4.00€</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Georgiadis Tzoulieta</div><div class="mi-desc">White / Rosé / Red, glass</div></div><div class="mi-price">5.00€</div></div>
+    </div>
+
+    <p class="menu-note rv" style="margin-top:2.5rem;font-size:13px;">
+      <span data-l data-lang="gr">✦ Επιλογή τετράγωνης αφράτης ζύμης για όλες τις πίτσες +2.00€ · Τελείωμα pasta στον φούρνο +2.00€</span>
+      <span data-l data-lang="en">✦ Square puff dough option for all pizzas +2.00€ · Oven finish for pasta +2.00€</span>
+    </p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="rev-sec" id="reviews" style="padding-bottom:7rem">
+  <div class="rev-inner rv">
+    <div class="rev-hd">
+      <p class="s-label"><span data-l data-lang="gr">Τι λένε οι πελάτες μας</span><span data-l data-lang="en">What our guests say</span></p>
+      <h2 class="s-title"><span data-l data-lang="gr"><em>Αληθινές</em> Κριτικές</span><span data-l data-lang="en"><em>Real</em> Reviews</span></h2>
+      <div class="rev-score"><div class="rev-stars">★★★★★</div><div class="rev-num">4.7</div></div>
+      <p class="rev-count"><span data-l data-lang="gr">Βαθμολογία Google · 923 κριτικές</span><span data-l data-lang="en">Google Rating · 923 reviews</span></p>
+    </div>
+  </div>
+  <div class="marquee-wrap">
+    <div class="m-track" id="mtrack"></div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info-sec" id="info">
+  <div class="info-wrap rv">
+    <div>
+      <p class="s-label"><span data-l data-lang="gr">Ωράριο</span><span data-l data-lang="en">Hours</span></p>
+      <div class="info-block-title"><span data-l data-lang="gr">Ανοιχτά για σας</span><span data-l data-lang="en">Open for you</span></div>
+      <div class="i-row"><span class="i-day"><span data-l data-lang="gr">Δευτέρα</span><span data-l data-lang="en">Monday</span></span><span class="i-closed"><span data-l data-lang="gr">Κλειστά</span><span data-l data-lang="en">Closed</span></span></div>
+      <div class="i-row"><span class="i-day"><span data-l data-lang="gr">Τρίτη — Σάββατο</span><span data-l data-lang="en">Tuesday — Saturday</span></span><span class="i-time">18:00 — 23:30</span></div>
+      <div class="i-row"><span class="i-day"><span data-l data-lang="gr">Κυριακή</span><span data-l data-lang="en">Sunday</span></span><span class="i-time">14:00 — 23:30</span></div>
+    </div>
+    <div>
+      <p class="s-label"><span data-l data-lang="gr">Τοποθεσία</span><span data-l data-lang="en">Location</span></p>
+      <div class="info-block-title"><span data-l data-lang="gr">Βρείτε μας</span><span data-l data-lang="en">Find us</span></div>
+      <div class="loc-row"><span class="loc-icon">📍</span><span>Φιλίππου 1, Περαία 57019<br>Θεσσαλονίκη</span></div>
+      <div class="loc-row"><span class="loc-icon">✉️</span><span>unapizzeriaskg@gmail.com</span></div>
+      <div class="loc-row"><span class="loc-icon">🛵</span><span><span data-l data-lang="gr">Delivery μέσω efood, Wolt, Box</span><span data-l data-lang="en">Delivery via efood, Wolt, Box</span></span></div>
+      <a href="https://maps.google.com/?q=UNA+Pizzeria+Peraia+Thessaloniki+Filippou+1" target="_blank" class="btn-r" style="margin-top:1.5rem;display:inline-block;font-size:10.5px"><span data-l data-lang="gr">↗ Άνοιγμα Χάρτη</span><span data-l data-lang="en">↗ Open in Maps</span></a>
+    </div>
+    <div>
+      <p class="s-label"><span data-l data-lang="gr">Κλείστε τραπέζι</span><span data-l data-lang="en">Contact & Reserve</span></p>
+      <div class="info-block-title"><span data-l data-lang="gr">Τηλεφωνήστε μας</span><span data-l data-lang="en">Call us</span></div>
+      <a href="tel:2392020990" class="cta-phone">
+        <div><span class="ph-label"><span data-l data-lang="gr">Τηλέφωνο</span><span data-l data-lang="en">Phone</span></span>2392 020990</div>
+      </a>
+      <p style="font-size:12px;color:var(--muted);margin-top:1.2rem;line-height:1.7">
+        <span data-l data-lang="gr">Για κρατήσεις ομάδων και ειδικές εκδηλώσεις καλέστε μας απευθείας.</span>
+        <span data-l data-lang="en">For group reservations and special events, call us directly.</span>
+      </p>
+      <div class="order-btns" style="margin-top:1.5rem">
+        <a href="https://www.efood.gr" target="_blank" class="o-btn">efood <span>→</span></a>
+        <a href="https://wolt.com/en/grc/thessaloniki/restaurant/una-pizzeria" target="_blank" class="o-btn">Wolt <span>→</span></a>
+        <a href="https://www.box.gr" target="_blank" class="o-btn">Box <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">UNA <span>Pizzeria</span></div>
+  <div class="f-links">
+    <a href="https://www.facebook.com/unapizzzeria" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/unapizzeriaskg/" target="_blank">Instagram</a>
+    <a href="#menu"><span data-l data-lang="gr">Μενού</span><span data-l data-lang="en">Menu</span></a>
+  </div>
+  <p class="f-copy">© 2025 UNA Pizzeria · Φιλίππου 1, Περαία · 2392 020990</p>
+</footer>
+
+<script>
+// cursor
+const c=document.getElementById('c'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+
+// nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('stuck',scrollY>60));
+
+// lang
+function setL(l){document.body.classList.toggle('en',l==='en');document.getElementById('bGr').classList.toggle('on',l==='gr');document.getElementById('bEn').classList.toggle('on',l==='en')}
+
+// menu tabs
+function tab(btn,id){
+  document.querySelectorAll('.m-tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('panel-'+id).classList.add('on');
+}
+
+// reviews marquee
+const revs=[
+  {a:"Νίκος Σταματίου",t:"4 months ago",tx:"Είμαι λάτρης της πίτσας και φτιάχνω μόνος μου στο σπίτι. Είχα πει δε θα έπαιρνα ξανά απ'έξω πίτσα, αλλά η UNA με διέψευσε πραγματικά!"},
+  {a:"stauroula kafantari",t:"a year ago",tx:"Μακάρι να μπορούσα να βάλω περισσότερα αστέρια! Εξαιρετικές γεύσεις, ευγενέστατο κ γλυκύτατο προσωπικό. Μην παραλείψετε να δοκιμάσετε τα ψωμάκια του Ιάσονα!"},
+  {a:"Kyr Raf",t:"2 years ago",tx:"Εξαιρετικές γεύσεις, ό,τι πιο κοντά στην Ιταλική κουζίνα στην ανατολική Θεσσαλονίκη. Δοκιμάστε οπωσδήποτε την πάστα — η καρμπονάρα ήταν εξαιρετική."},
+  {a:"Antigoni Tsiavou",t:"5 months ago",tx:"Η καλύτερη πίτσα που έχω φάει. Φανταστική ατμόσφαιρα και προσωπικό! Τιμές αξιοπρεπείς και όμορφο περιβάλλον. Εξαιρετική εμπειρία!"},
+  {a:"sofia kapa",t:"2 years ago",tx:"Μετά από 12 χρόνια στην Ιταλία κ με άντρα Ιταλό, επιτέλους βρήκαμε ΤΗΝ ΚΑΛΎΤΕΡΗ πίτσα στην πόλη! Είναι η καλύτερη με διαφορά!"},
+  {a:"Καλίνα Νάνου",t:"2 years ago",tx:"Η πιο νόστιμη πίτσα στην Περαία! Αν είστε fan της τρούφας, δοκιμάστε την Tartufo — είναι η καλύτερη πίτσα με τρούφα που έχω φάει ποτέ!"},
+  {a:"giwta tolia",t:"a year ago",tx:"Η καλύτερη πίτσα που έχω φάει στη ζωή μου. Ιταλικό στυλ, πολύ καλύτερη από πίτσες που δοκίμασα στην Ιταλία. Άψογη εξυπηρέτηση."},
+  {a:"Παναγιώτης Χατζαγάς",t:"5 months ago",tx:"Φανταστική πίτσα, ειδικά αυτές με το τυρί Γρεβενών — άλλη διάσταση. Λεπτές πίτσες και όχι ψωμένιες, γρήγορο σέρβις με χαμόγελο."},
+  {a:"Jeni Z.",t:"9 months ago",tx:"Το απόλυτο μαγαζί για να απολαύσεις την πιο ωραία πίτσα! Μεγάλη ποικιλία, σταθερά καλή ποιότητα, λογικότατες τιμές κ άψογη εξυπηρέτηση!"},
+  {a:"Ελληνίδα Κατιρτζόγλου",t:"9 months ago",tx:"Ό,τι πήραμε σε πίτσα και πεινιρλί ήταν καταπληκτικά. Το προσωπικό ευγενικό και ομιλητικό. Επιφυλάσσομαι για νέα επίσκεψη!"},
+  {a:"SAVAS LAMPRIDIS",t:"4 years ago",tx:"Επιτέλους μια γνήσια ιταλική pasta και pizza στην ευρύτερη περιοχή. Υλικά πολύ προσεγμένα και ποιοτικά. Υπέροχη γεύση, τέλεια σάλτσα."},
+  {a:"John Valavanis",t:"6 months ago",tx:"Εντυπωσιακό — με την «σωστή» εκδοχή της καρμπονάρας! Ακριβώς όπως πρέπει να είναι."},
+];
+const tr=document.getElementById('mtrack');
+const all=[...revs,...revs];
+tr.innerHTML=all.map(r=>`<div class="r-card"><div class="r-stars">★★★★★</div><div class="r-text">"${r.tx}"</div><div class="r-author">${r.a}</div><div class="r-time">${r.t}</div></div>`).join('');
+
+// reveal
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
